@@ -1,0 +1,20 @@
+services:
+  ai:
+    build: ./voice-logger-ai
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./voice-logger-ai/.env
+    restart: unless-stopped
+
+  frontend:
+    build: ./voice-logger-frontend
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./voice-logger-frontend/.env.local
+    environment:
+      - WEBHOOK_URL=http://ai:8000
+    depends_on:
+      - ai
+    restart: unless-stopped
